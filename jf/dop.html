@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Titulo Fuego</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    overflow:hidden;
+}
+
+/* TITULO */
+
+h1{
+    position:relative;
+    font-size:7rem;
+    font-family:Arial, Helvetica, sans-serif;
+    text-transform:uppercase;
+    color:white;
+
+    background:linear-gradient(to bottom, #fff, #ffae00, #ff3c00);
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+    0 0 10px #ff7300,
+    0 0 20px #ff5500,
+    0 0 40px #ff2200,
+    0 0 80px #ff0000;
+
+    animation:flicker 0.08s infinite;
+}
+
+/* PARPADEO */
+
+@keyframes flicker{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.01); }
+    100%{ transform:scale(1); }
+}
+
+/* FUEGUITOS */
+
+.fire{
+    position:absolute;
+    bottom:-10px;
+    width:8px;
+    height:30px;
+    background:orange;
+    border-radius:50%;
+
+    filter:blur(2px);
+
+    animation:rise linear infinite;
+}
+
+@keyframes rise{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-200px) scale(0);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<h1>Iglesia Schepisiana</h1>
+
+<script>
+
+for(let i = 0; i < 100; i++){
+
+    const fire = document.createElement("div");
+
+    fire.classList.add("fire");
+
+    fire.style.left = Math.random() * window.innerWidth + "px";
+
+    fire.style.animationDuration =
+    (Math.random() * 2 + 1) + "s";
+
+    fire.style.opacity = Math.random();
+
+    document.body.appendChild(fire);
+}
+
+</script>
+
+</body>
+</html>
